@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dionathan Martins | App Prime</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+body{
+  background: radial-gradient(circle at top, #0b2a1e, #000);
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* CONTAINER */
+.container{
+  width:100%;
+  max-width:420px;
+  padding:20px;
+  text-align:center;
+}
+
+/* TOPO */
+.name{
+  font-size:26px;
+  font-weight:bold;
+}
+
+.subtitle{
+  font-size:14px;
+  color:#7fffd4;
+  margin-bottom:20px;
+}
+
+/* TEXTO */
+.text{
+  opacity:0.85;
+  font-size:15px;
+  margin-bottom:15px;
+}
+
+/* VIDEO */
+.video-box{
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 0 25px rgba(0,255,170,0.25);
+  margin-bottom:20px;
+}
+
+video{
+  width:100%;
+  display:block;
+}
+
+/* BOTÃO */
+button{
+  width:100%;
+  padding:16px;
+  font-size:16px;
+  font-weight:bold;
+  border:none;
+  border-radius:14px;
+  cursor:not-allowed;
+  background:#444;
+  color:#aaa;
+  transition:0.3s;
+}
+
+button.active{
+  cursor:pointer;
+  background:#00ff9c;
+  color:#003320;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(0,255,156,0.7);}
+  70%{box-shadow:0 0 0 15px rgba(0,255,156,0);}
+  100%{box-shadow:0 0 0 0 rgba(0,255,156,0);}
+}
+
+/* TELA RESGATE */
+.redeem{
+  display:none;
+  background: linear-gradient(180deg,#0047ff,#002db3);
+  position:fixed;
+  inset:0;
+  z-index:999;
+  color:#fff;
+  text-align:center;
+  padding:30px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+.redeem h1{
+  font-size:30px;
+  margin-bottom:15px;
+}
+
+.redeem p{
+  font-size:16px;
+  opacity:0.9;
+  margin-bottom:25px;
+}
+
+.whatsapp{
+  background:#25d366;
+  color:#fff;
+  text-decoration:none;
+  padding:18px 28px;
+  border-radius:50px;
+  font-weight:bold;
+  font-size:18px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PÁGINA PRINCIPAL -->
+<div class="container" id="main">
+  <div class="name">Dionathan Martins</div>
+  <div class="subtitle">Criamos seu aplicativo do zero</div>
+
+  <div class="text">
+    Assista ao vídeo abaixo para entender nosso processo e desbloquear seu bônus de <b>50% OFF</b>.
+  </div>
+
+  <div class="video-box">
+    <!-- TROQUE O SRC PELO SEU VÍDEO -->
+    <video id="video" controls>
+      <source src="video.mp4" type="video/mp4">
+      Seu navegador não suporta vídeo.
+    </video>
+  </div>
+
+  <button id="btn" disabled>
+    🔒 Assista ao vídeo para desbloquear o prêmio
+  </button>
+
+  <p style="font-size:12px;opacity:0.6;margin-top:8px">
+    Não feche esta página para não perder o bônus
+  </p>
+</div>
+
+<!-- TELA DE RESGATE -->
+<div class="redeem" id="redeem">
+  <h1>🎉 Você resgatou seu bônus!</h1>
+  <p>
+    Aproveite <b>50% OFF</b><br>
+    Criamos seu aplicativo do zero
+  </p>
+
+  <a class="whatsapp"
+     href="https://wa.me/5547988397589"
+     target="_blank">
+     💬 Falar no WhatsApp
+  </a>
+</div>
+
+<script>
+const video = document.getElementById('video');
+const btn = document.getElementById('btn');
+const main = document.getElementById('main');
+const redeem = document.getElementById('redeem');
+
+video.addEventListener('ended', ()=>{
+  btn.disabled = false;
+  btn.classList.add('active');
+  btn.innerText = '🏆 Resgatar Prêmio';
+});
+
+btn.addEventListener('click', ()=>{
+  if(btn.disabled) return;
+  main.style.display = 'none';
+  redeem.style.display = 'flex';
+});
+</script>
+
+</body>
+  </html>
